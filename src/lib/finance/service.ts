@@ -145,6 +145,10 @@ export function answerLocally(question: string, history: string[] = []): Finance
       ? "Viagens"
       : /transporte|uber/.test(q)
         ? "Transporte"
+        : /outros/.test(q)
+          ? "Outros"
+          : /pagamentos? de divida/.test(q)
+            ? "Pagamentos de dívida"
         : undefined;
   if (category) {
     records = records.filter((t) => t.category === category);

@@ -72,3 +72,13 @@ export function saveThreads(threads: Thread[]): string {
     return "Não foi possível salvar o histórico neste navegador. A conversa continua disponível nesta sessão.";
   }
 }
+
+export function clearHistory(confirmed: boolean): string {
+  if (!confirmed) return "";
+  try {
+    localStorage.removeItem(KEY);
+    return "";
+  } catch {
+    return "Não foi possível apagar o histórico neste navegador. Nenhuma conversa foi removida.";
+  }
+}

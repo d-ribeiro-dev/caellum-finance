@@ -17,10 +17,19 @@ import {
   CircleHelp,
   History,
   Check,
+  Trash2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+} from "@/components/ui/alert-dialog";
 import {
   Conversation,
   ConversationContent,
@@ -40,6 +49,7 @@ import {
   loadOrCreateThreads,
   saveThreads,
   createThread,
+  clearHistory,
   type ChatMessage,
 } from "@/lib/finance/history";
 import { ReplyResults } from "./results";
@@ -70,6 +80,7 @@ function FinanceWorkspace({ threadId }: { threadId?: string }) {
   const [error, setError] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [clearOpen, setClearOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [input, setInput] = useState("");
   const textarea = useRef<HTMLTextAreaElement>(null);
@@ -87,8 +98,8 @@ function FinanceWorkspace({ threadId }: { threadId?: string }) {
       void navigate({ to: "/chat/$threadId", params: { threadId: active.id }, replace: true });
   }, [threadId, active, navigate]);
   useEffect(() => {
-    if (!aboutOpen && !menuOpen) textarea.current?.focus();
-  }, [aboutOpen, menuOpen, busy]);
+    if (!aboutOpen && !menuOpen && !clearOpen) textarea.current?.focus();
+  }, [aboutOpen, menuOpen, clearOpen, busy]);
   const updateMessages = (messages: ChatMessage[]) => {
     if (!active) return;
     const firstUser = messages.find((m) => m.role === "user")?.parts[0]?.text;
@@ -155,6 +166,19 @@ function FinanceWorkspace({ threadId }: { threadId?: string }) {
     void navigate({ to: "/chat/$threadId", params: { threadId: thread.id } });
   };
   const metrics = balanceTotals();
+  const confirmClearHistory = () => {
+    const failure = clearHistory(true);
+    if (failure) {
+      setError(failure);
+      return;
+    }
+    setThreads([]);
+    setStorageError("");
+    setError("");
+    setClearOpen(false);
+    setMenuOpen(false);
+    void navigate({ to: "/", replace: true });
+  };
   const isWelcome = (active?.messages.length ?? 0) === 1;
   return (
     <TooltipProvider>
@@ -245,6 +269,16 @@ function FinanceWorkspace({ threadId }: { threadId?: string }) {
             ))}
           </div>
           <div className="sidebar-bottom">
+            <Button
+              variant="navigation"
+              className="mb-4 w-full px-0 text-xs"
+              disabled={busy}
+              onClick={() => setClearOpen(true)}
+            >
+              <Trash2 size={16} />
+              Limpar histórico
+            </Button>
+            {menuOpen && <div className="demo-badge mb-3">Demonstração · Dados fictícios</div>}
             <div className="flex items-center gap-2 text-[11px]">
               <span className="demo-dot" />
               Modo demonstração
@@ -499,6 +533,31 @@ function FinanceWorkspace({ threadId }: { threadId?: string }) {
             </div>
           </div>
         </main>
+        <AlertDialog open={clearOpen} onOpenChange={setClearOpen}>
+          <AlertDialogContent className="w-[calc(100%-32px)] max-w-md rounded-lg">
+            <div className="demo-badge w-fit">Demonstração · Dados fictícios</div>
+            <AlertDialogTitle>Limpar histórico</AlertDialogTitle>
+            <AlertDialogDescription>
+              Tem certeza? Isso apaga todas as conversas desta demonstração
+            </AlertDialogDescription>
+            <p className="text-xs text-muted-foreground">
+              Somente as conversas salvas neste navegador serão apagadas. A amostra financeira e os
+              demais dados do navegador serão preservados.
+            </p>
+            {error && (
+              <p role="alert" className="text-xs text-destructive">
+                {error}
+              </p>
+            )}
+            <AlertDialogFooter className="gap-2">
+              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+              <Button variant="destructive" onClick={confirmClearHistory}>
+                <Trash2 />
+                Apagar conversas
+              </Button>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
         <Dialog open={aboutOpen} onOpenChange={setAboutOpen}>
           <DialogContent className="max-w-md">
             <DialogTitle>Sobre a demonstração</DialogTitle>
