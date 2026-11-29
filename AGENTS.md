@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep financial fixtures and calculations behind the browser-safe FinanceService interface; the current stage is local-only and must not invoke model or banking APIs.
+- Use AI Elements for conversation, message markdown, composer and loading states; local deterministic replies intentionally replace model streaming in the educational demo.
+- Store separate conversation records in browser localStorage and derive the active conversation from /chat/$threadId; hydrate browser-only state behind ClientOnly to avoid SSR mismatches.

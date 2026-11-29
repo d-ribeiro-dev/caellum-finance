@@ -1,23 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { FinanceApp } from "@/components/finance/finance-app";
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Caellum Finance — Converse com suas finanças" },
+      {
+        name: "description",
+        content:
+          "Consulte contas, saldos e transações com Caio em uma demonstração educacional com dados fictícios.",
+      },
+      { property: "og:title", content: "Caellum Finance — Inteligência que agrega valor." },
+      {
+        property: "og:description",
+        content:
+          "Entenda suas contas e gastos em linguagem simples. Demonstração com dados locais fictícios.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: () => <FinanceApp />,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
