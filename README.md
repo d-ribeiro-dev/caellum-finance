@@ -30,6 +30,7 @@
 - [Arquitetura](#-arquitetura)
 - [Configuração MCP](#-configuração-mcp)
 - [Desenvolvimento](#-desenvolvimento)
+- [Especificação](#-especificação-do-projeto)
 - [Evidências](#-evidências-de-execução)
 - [Segurança](#-segurança-e-confiabilidade)
 - [Aprendizados](#-aprendizados)
@@ -169,6 +170,10 @@ O script realiza consultas aos endpoints de teste e salva os resultados em `scri
 | `docs/evidencias/` | Evidências de execução |
 | `roadmap.md` | Planejamento do projeto |
 | `README.md` | Documentação principal |
+
+## 📋 Especificação do projeto
+
+[Consulte os prompts e o histórico de desenvolvimento](docs/especificacao.md).
 
 ## 📸 Evidências de execução
 
