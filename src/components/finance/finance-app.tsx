@@ -93,19 +93,34 @@ function FinanceWorkspace({ threadId }: { threadId?: string }) {
       alive.current = false;
     };
   }, []);
+  const startThread = (base: typeof threads) => {
+    const thread = createThread();
+    const next = [thread, ...base];
+    const failure = saveThreads(next);
+    if (failure) setStorageError(failure);
+    setThreads(next);
+    void navigate({ to: "/chat/$threadId", params: { threadId: thread.id }, replace: true });
+    return thread;
+  };
   useEffect(() => {
-    if (!threadId && active)
-      void navigate({ to: "/chat/$threadId", params: { threadId: active.id }, replace: true });
-  }, [threadId, active, navigate]);
+    if (threads.length === 0) {
+      startThread([]);
+      return;
+    }
+    const target = active ?? threads[0];
+    if (target && target.id !== threadId)
+      void navigate({ to: "/chat/$threadId", params: { threadId: target.id }, replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [threadId, active, threads.length, navigate]);
   useEffect(() => {
     if (!aboutOpen && !menuOpen && !clearOpen) textarea.current?.focus();
   }, [aboutOpen, menuOpen, clearOpen, busy]);
-  const updateMessages = (messages: ChatMessage[]) => {
-    if (!active) return;
+  const updateMessages = (messages: ChatMessage[], target = active) => {
+    if (!target) return;
     const firstUser = messages.find((m) => m.role === "user")?.parts[0]?.text;
     setThreads((prev) => {
       const next = prev.map((t) =>
-        t.id === active.id
+        t.id === target.id
           ? { ...t, messages, title: firstUser ?? t.title, updatedAt: new Date().toISOString() }
           : t,
       );
@@ -116,12 +131,13 @@ function FinanceWorkspace({ threadId }: { threadId?: string }) {
   };
   const send = async (text: string) => {
     const question = text.trim();
-    if (!question || busy || !active) return;
+    if (!question || busy) return;
+    const target = active ?? startThread(threads);
     const messages: ChatMessage[] = [
-      ...active.messages,
+      ...target.messages,
       { id: crypto.randomUUID(), role: "user", parts: [{ type: "text", text: question }] },
     ];
-    updateMessages(messages);
+    updateMessages(messages, target);
     setInput("");
     setBusy(true);
     setError("");
@@ -133,15 +149,18 @@ function FinanceWorkspace({ threadId }: { threadId?: string }) {
         messages.flatMap((m) => m.parts.map((p) => p.text)),
       );
       if (!alive.current) return;
-      updateMessages([
-        ...messages,
-        {
-          id: crypto.randomUUID(),
-          role: "assistant",
-          parts: [{ type: "text", text: reply.text }],
-          reply,
-        },
-      ]);
+      updateMessages(
+        [
+          ...messages,
+          {
+            id: crypto.randomUUID(),
+            role: "assistant",
+            parts: [{ type: "text", text: reply.text }],
+            reply,
+          },
+        ],
+        target,
+      );
     } catch {
       if (alive.current) {
         setError(
@@ -172,12 +191,11 @@ function FinanceWorkspace({ threadId }: { threadId?: string }) {
       setError(failure);
       return;
     }
-    setThreads([]);
     setStorageError("");
+    startThread([]);
     setError("");
     setClearOpen(false);
     setMenuOpen(false);
-    void navigate({ to: "/", replace: true });
   };
   const isWelcome = (active?.messages.length ?? 0) === 1;
   return (
@@ -517,7 +535,7 @@ function FinanceWorkspace({ threadId }: { threadId?: string }) {
                           title="Enviar mensagem"
                           className="composer-submit"
                           status={busy ? "submitted" : "ready"}
-                          disabled={busy || !input.trim() || !active}
+                          disabled={busy || !input.trim()}
                         >
                           {busy ? undefined : <ArrowUp size={18} />}
                         </PromptInputSubmit>
