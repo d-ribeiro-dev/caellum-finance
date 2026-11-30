@@ -1,0 +1,200 @@
+{
+  "aviso": "Dados fict\u00edcios - Plaid Sandbox",
+  "periodo": [
+    "2026-09-01",
+    "2026-11-29"
+  ],
+  "total_transacoes": 48,
+  "pendentes": 0,
+  "entradas_confirmadas": 1512.66,
+  "saidas_confirmadas": 33448.38,
+  "contas": [
+    {
+      "conta": "Plaid Checking",
+      "tipo": "depository",
+      "subtipo": "checking",
+      "saldo_atual": 110,
+      "disponivel": 100,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid Saving",
+      "tipo": "depository",
+      "subtipo": "savings",
+      "saldo_atual": 210,
+      "disponivel": 200,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid CD",
+      "tipo": "depository",
+      "subtipo": "cd",
+      "saldo_atual": 1000,
+      "disponivel": null,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid Credit Card",
+      "tipo": "credit",
+      "subtipo": "credit card",
+      "saldo_atual": 410,
+      "disponivel": null,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid Money Market",
+      "tipo": "depository",
+      "subtipo": "money market",
+      "saldo_atual": 43200,
+      "disponivel": 43200,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid IRA",
+      "tipo": "investment",
+      "subtipo": "ira",
+      "saldo_atual": 320.76,
+      "disponivel": null,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid 401k",
+      "tipo": "investment",
+      "subtipo": "401k",
+      "saldo_atual": 23631.9805,
+      "disponivel": null,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid Student Loan",
+      "tipo": "loan",
+      "subtipo": "student",
+      "saldo_atual": 65262,
+      "disponivel": null,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid Mortgage",
+      "tipo": "loan",
+      "subtipo": "mortgage",
+      "saldo_atual": 56302.06,
+      "disponivel": null,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid HSA",
+      "tipo": "depository",
+      "subtipo": "hsa",
+      "saldo_atual": 6009,
+      "disponivel": 6009,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid Cash Management",
+      "tipo": "depository",
+      "subtipo": "cash management",
+      "saldo_atual": 12060,
+      "disponivel": 12060,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid Auto Loan",
+      "tipo": "loan",
+      "subtipo": "auto",
+      "saldo_atual": 23211.33,
+      "disponivel": null,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid Home Equity Line of Credit",
+      "tipo": "loan",
+      "subtipo": "home equity",
+      "saldo_atual": 13500.5,
+      "disponivel": 47647.5,
+      "moeda": "USD"
+    },
+    {
+      "conta": "Plaid Business Credit Card",
+      "tipo": "credit",
+      "subtipo": "credit card",
+      "saldo_atual": 5020,
+      "disponivel": 4980,
+      "moeda": "USD"
+    }
+  ],
+  "cinco_mais_recentes": [
+    {
+      "data": "2026-11-25",
+      "descricao": "United Airlines",
+      "valor": 500,
+      "conta": "Plaid Credit Card",
+      "pendente": false
+    },
+    {
+      "data": "2026-11-23",
+      "descricao": "Uber 072515 SF**POOL**",
+      "valor": 6.33,
+      "conta": "Plaid Checking",
+      "pendente": false
+    },
+    {
+      "data": "2026-11-20",
+      "descricao": "Tectra Inc",
+      "valor": 500,
+      "conta": "Plaid Credit Card",
+      "pendente": false
+    },
+    {
+      "data": "2026-11-19",
+      "descricao": "AUTOMATIC PAYMENT - THANK",
+      "valor": 2078.5,
+      "conta": "Plaid Credit Card",
+      "pendente": false
+    },
+    {
+      "data": "2026-11-19",
+      "descricao": "KFC",
+      "valor": 500,
+      "conta": "Plaid Credit Card",
+      "pendente": false
+    }
+  ],
+  "saidas_por_categoria": {
+    "OTHER": {
+      "registros": 14,
+      "total": 14059.26
+    },
+    "TRANSFER_OUT": {
+      "registros": 4,
+      "total": 8850.0
+    },
+    "LOAN_PAYMENTS": {
+      "registros": 6,
+      "total": 6310.5
+    },
+    "FOOD_AND_DRINK": {
+      "registros": 9,
+      "total": 1548.99
+    },
+    "TRAVEL": {
+      "registros": 3,
+      "total": 1500.0
+    },
+    "TRANSPORTATION": {
+      "registros": 3,
+      "total": 511.73
+    },
+    "RENT_AND_UTILITIES": {
+      "registros": 1,
+      "total": 500.0
+    },
+    "GENERAL_MERCHANDISE": {
+      "registros": 1,
+      "total": 89.4
+    },
+    "PERSONAL_CARE": {
+      "registros": 1,
+      "total": 78.5
+    }
+  }
+}
