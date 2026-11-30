@@ -142,12 +142,10 @@ As credenciais devem permanecer protegidas e nunca ser adicionadas ao repositór
 
 Pré-requisitos: Node.js e npm.
 
-```bash
-git clone https://github.com/d-ribeiro-dev/picture-to-page-chat.git
-cd picture-to-page-chat
+git clone https://github.com/d-ribeiro-dev/caellum-finance.git
+cd caellum-finance
 npm install
 npm run dev
-```
 
 ### Consulta complementar à Plaid
 
