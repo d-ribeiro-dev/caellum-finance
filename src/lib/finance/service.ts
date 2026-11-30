@@ -2,7 +2,7 @@ import { accounts, transactions, type Account, type Transaction } from "./data";
 export const money = (value: number | null) =>
   value === null
     ? "Não informado"
-    : `US$ ${value.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    : `US$ ${(Math.round(value * 100) / 100 || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 export const dateLabel = (date: string) => date.split("-").reverse().join("/");
 export type Filters = { start?: string; end?: string; accountId?: string };
 export type FinanceReply = {
@@ -32,7 +32,7 @@ export function totals(rows: Transaction[]) {
   const confirmed = rows.filter((t) => !t.pending);
   return {
     outflow: confirmed.filter((t) => t.amount > 0).reduce((n, t) => n + t.amount, 0),
-    inflow: -confirmed.filter((t) => t.amount < 0).reduce((n, t) => n + t.amount, 0),
+    inflow: confirmed.filter((t) => t.amount < 0).reduce((n, t) => n - t.amount, 0),
     consumption: confirmed
       .filter(
         (t) => t.amount > 0 && !["Pagamentos de dívida", "Transferências"].includes(t.category),

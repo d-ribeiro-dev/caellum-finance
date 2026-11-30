@@ -553,7 +553,7 @@ function FinanceWorkspace({ threadId }: { threadId?: string }) {
               <AlertDialogCancel>Cancelar</AlertDialogCancel>
               <Button variant="destructive" onClick={confirmClearHistory}>
                 <Trash2 />
-                Apagar conversas
+                Confirmar
               </Button>
             </AlertDialogFooter>
           </AlertDialogContent>

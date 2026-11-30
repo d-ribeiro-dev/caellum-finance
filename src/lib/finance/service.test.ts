@@ -17,6 +17,10 @@ describe("exact educational sample", () => {
   it("preserves USD formatting and missing values", () => {
     expect(money(110)).toBe("US$ 110,00");
     expect(money(null)).toBe("Não informado");
+    expect(money(-0)).toBe("US$ 0,00");
+    expect(money(-0.001)).toBe("US$ 0,00");
+    expect(totals(transactions).inflow).toBe(0);
+    expect(answerLocally("Resumo dos meus gastos").text).not.toContain("-0,00");
   });
   it("separates 2078.50 debt payments from 1506.33 other outflows", () => {
     const t = totals(transactions);
