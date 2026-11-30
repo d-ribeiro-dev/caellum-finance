@@ -1,4 +1,5 @@
 # Etapa 1 — Caellum Finance
+
 - [x] Dados locais e serviço de consulta substituível.
 - [x] Logo e favicon.
 - [x] Interface de conversa e resultados financeiros.
